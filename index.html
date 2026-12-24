@@ -72,7 +72,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12p
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
 .top .wrap{display:flex;align-items:center;gap:20px;height:56px}
-.top b{font-size:19px;letter-spacing:-.02em}.top nav{display:flex;gap:16px;overflow-x:auto;font-size:15px}.top nav a{text-decoration:none;white-space:nowrap;opacity:.9;padding:12px 0}.top nav a:hover{opacity:1;text-decoration:underline}
+.top b{font-size:19px;letter-spacing:-.02em;flex:none}.top nav{display:flex;gap:16px;overflow-x:auto;font-size:15px;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.top nav a{flex:none;text-decoration:none;white-space:nowrap;opacity:.9;padding:12px 0}.top nav a:hover{opacity:1;text-decoration:underline}
+@media(max-width:700px){.top .wrap{height:auto;flex-wrap:wrap;gap:0;padding-top:10px}.top b{width:100%}.top nav{width:100%;gap:18px;font-size:14.5px}.top nav a{padding:10px 0 12px}html{scroll-padding-top:100px}.glance th{width:5.5em}}
 </style>
 <header class="top"><div class="wrap"><b>필탁구장</b><nav aria-label="바로가기">
 <a href="#price">요금</a><a href="#lesson">레슨</a><a href="#cases">우승 사례</a><a href="#coach">지도자</a><a href="#place">시설·주차</a><a href="#terms">탁구 용어</a><a href="#faq">자주 묻는 질문</a><a href="#map">오시는 길</a>
