@@ -21,7 +21,7 @@
 }
 </script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1320);--ink:light-dark(#141a24,#e8edf5);--soft:light-dark(#f2f5f9,#141d2d);--line:light-dark(#d9e0ea,#26324a);--mute:light-dark(#4d5869,#a8b3c4);--blue:#0b3f80;--deep:#082a57;--ball:#f2691c;--no:light-dark(#9a3412,#fdba74)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1320);--ink:light-dark(#141a24,#e8edf5);--soft:light-dark(#f1f1f3,#15151a);--line:light-dark(#d9e0ea,#26324a);--mute:light-dark(#4d5869,#a8b3c4);--blue:#15151b;--deep:#000;--ball:#e8461e;--no:light-dark(#9a3412,#fdba74)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
@@ -30,6 +30,18 @@ a{color:inherit}.wrap{max-width:900px;margin:0 auto;padding:0 20px}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mute);font-size:14.5px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 5px}}
+</style>
+<style id="wtt-theme">
+.top{position:sticky;top:0;z-index:5;background:#000;color:#fff;border-bottom:3px solid var(--ball)}
+.top .wrap{display:flex;align-items:center;justify-content:flex-start;gap:20px;height:56px}
+.top .brand{font-size:20px;font-weight:800;letter-spacing:-.02em;flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;opacity:1}
+.top .brand i{width:14px;height:14px;border-radius:50%;background:var(--ball);display:inline-block}
+.top nav{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}
+.top nav a{flex:none;white-space:nowrap;text-decoration:none;font-size:15px;font-weight:600;opacity:.85;padding:12px 0}
+.top nav a:hover,.top nav a[aria-current]{opacity:1;color:var(--ball)}
+.head{background:#15151b;border-bottom:1px solid #000}
+html{scroll-padding-top:64px}
+@media(max-width:700px){.top .wrap{height:auto;flex-wrap:wrap;gap:0;padding-top:10px}.top .brand{width:100%}.top nav{width:100%;gap:18px}.top nav a{font-size:14.5px;padding:10px 0 12px}}
 </style>
 </head>
 <body>
@@ -41,7 +53,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 10p
 .head h1{font-size:clamp(30px,5vw,46px);font-weight:800;letter-spacing:-.02em}
 .head p{margin:14px 0 0;max-width:64ch;opacity:.95;font-size:17.5px}
 </style>
-<header class="top"><div class="wrap"><a href="index.html">필탁구장</a><span>탁구누리와 함께 만드는 바른 탁구 용어</span></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>필탁구장</a><nav aria-label="바로가기"><a href="index.html#club">탁구장 소개</a><a href="index.html#price">요금</a><a href="index.html#lesson">레슨</a><a href="notes.html">레슨 노트</a><a href="index.html#cases">우승 사례</a><a href="about-saeromi.html">새롬이 소개</a><a href="index.html#reviews">회원 후기</a><a href="index.html#place">시설·주차</a><a href="table-tennis-terms.html" aria-current="page">탁구 용어</a><a href="index.html#faq">자주 묻는 질문</a><a href="index.html#map">오시는 길</a></nav></div></header>
 <section class="head"><div class="wrap">
 <h1>올바른 탁구 용어</h1>
 <p>한국은 일본을 거쳐 탁구를 받아들이면서 출처가 분명하지 않은 영어 용어를 써 왔고, 그마저도 통일되지 않아 탁구장마다 다른 말을 썼습니다. 같은 기술을 다르게 부르면 처음 배우는 사람이 헷갈리고, 탁구 저변을 넓히는 데도 걸림돌이 됩니다.</p>

@@ -30,7 +30,7 @@
 }
 </script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1320);--ink:light-dark(#141a24,#e8edf5);--soft:light-dark(#f2f5f9,#141d2d);--line:light-dark(#d9e0ea,#26324a);--mute:light-dark(#4d5869,#a8b3c4);--blue:#0b3f80;--deep:#082a57;--ball:#f2691c;--no:light-dark(#9a3412,#fdba74)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1320);--ink:light-dark(#141a24,#e8edf5);--soft:light-dark(#f1f1f3,#15151a);--line:light-dark(#d9e0ea,#26324a);--mute:light-dark(#4d5869,#a8b3c4);--blue:#15151b;--deep:#000;--ball:#e8461e;--no:light-dark(#9a3412,#fdba74)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
@@ -65,9 +65,21 @@ footer{background:#061d3d;color:#c8d3e6;font-size:14px;padding:22px 0}footer a{c
 @media(max-width:600px){.top span{display:none}}
 .steps-list{max-width:68ch;padding-left:1.4em;margin:0 0 16px}.steps-list li{margin:0 0 10px}
 </style>
+<style id="wtt-theme">
+.top{position:sticky;top:0;z-index:5;background:#000;color:#fff;border-bottom:3px solid var(--ball)}
+.top .wrap{display:flex;align-items:center;justify-content:flex-start;gap:20px;height:56px}
+.top .brand{font-size:20px;font-weight:800;letter-spacing:-.02em;flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;opacity:1}
+.top .brand i{width:14px;height:14px;border-radius:50%;background:var(--ball);display:inline-block}
+.top nav{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}
+.top nav a{flex:none;white-space:nowrap;text-decoration:none;font-size:15px;font-weight:600;opacity:.85;padding:12px 0}
+.top nav a:hover,.top nav a[aria-current]{opacity:1;color:var(--ball)}
+.head{background:#15151b;border-bottom:1px solid #000}
+html{scroll-padding-top:64px}
+@media(max-width:700px){.top .wrap{height:auto;flex-wrap:wrap;gap:0;padding-top:10px}.top .brand{width:100%}.top nav{width:100%;gap:18px}.top nav a{font-size:14.5px;padding:10px 0 12px}}
+</style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a href="index.html">필탁구장</a><span>새롬이의 레슨 노트</span></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>필탁구장</a><nav aria-label="바로가기"><a href="index.html#club">탁구장 소개</a><a href="index.html#price">요금</a><a href="index.html#lesson">레슨</a><a href="notes.html" aria-current="page">레슨 노트</a><a href="index.html#cases">우승 사례</a><a href="about-saeromi.html">새롬이 소개</a><a href="index.html#reviews">회원 후기</a><a href="index.html#place">시설·주차</a><a href="table-tennis-terms.html">탁구 용어</a><a href="index.html#faq">자주 묻는 질문</a><a href="index.html#map">오시는 길</a></nav></div></header>
 <section class="head"><div class="wrap">
 <h1>몇 년째 9부인데 왜 안 늘까요?</h1>
 <p>6년 동안 9부였던 60대 회원이 레슨 4개월 만에 우승하기까지 무엇을 고쳤는지 정리했어요.</p>
