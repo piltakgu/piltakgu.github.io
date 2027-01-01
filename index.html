@@ -61,7 +61,7 @@
 }
 </script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1320);--ink:light-dark(#141a24,#e8edf5);--soft:light-dark(#f2f5f9,#141d2d);--line:light-dark(#d9e0ea,#26324a);--mute:light-dark(#4d5869,#a8b3c4);--blue:#0b3f80;--deep:#082a57;--ball:#f2691c}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1320);--ink:light-dark(#141a24,#e8edf5);--soft:light-dark(#f1f1f3,#15151a);--line:light-dark(#d9e0ea,#26324a);--mute:light-dark(#4d5869,#a8b3c4);--blue:#15151b;--deep:#000;--ball:#e8461e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Gothic A1","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
@@ -76,14 +76,58 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12p
 <body>
 
 <style>
-.top{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+.top{position:sticky;top:0;z-index:5;background:#000;color:#fff;border-bottom:3px solid var(--ball)}
 .top .wrap{display:flex;align-items:center;gap:20px;height:56px}
-.top b{font-size:19px;letter-spacing:-.02em;flex:none}.top nav{display:flex;gap:16px;overflow-x:auto;font-size:15px;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.top nav a{flex:none;text-decoration:none;white-space:nowrap;opacity:.9;padding:12px 0}.top nav a:hover{opacity:1;text-decoration:underline}
+.top b{font-size:20px;letter-spacing:-.02em;flex:none;display:flex;align-items:center;gap:8px}.top b i{width:14px;height:14px;border-radius:50%;background:var(--ball);display:inline-block}.top b a{text-decoration:none}.top nav{display:flex;gap:16px;overflow-x:auto;font-size:15px;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.top nav a{flex:none;text-decoration:none;white-space:nowrap;opacity:.85;padding:12px 0;font-weight:600}.top nav a:hover{opacity:1;color:var(--ball)}
 @media(max-width:700px){.top .wrap{height:auto;flex-wrap:wrap;gap:0;padding-top:10px}.top b{width:100%}.top nav{width:100%;gap:18px;font-size:14.5px}.top nav a{padding:10px 0 12px}html{scroll-padding-top:100px}.glance th{width:5.5em}}
 </style>
-<header class="top"><div class="wrap"><b>필탁구장</b><nav aria-label="바로가기">
-<a href="#price">요금</a><a href="#lesson">레슨</a><a href="#cases">우승 사례</a><a href="#coach">지도자</a><a href="#place">시설·주차</a><a href="notes.html">레슨 노트</a><a href="#terms">탁구 용어</a><a href="#faq">자주 묻는 질문</a><a href="#map">오시는 길</a>
+<header class="top"><div class="wrap"><b><i></i><a href="#notes">필탁구장</a></b><nav aria-label="바로가기">
+<a href="#club">탁구장 소개</a><a href="#price">요금</a><a href="#lesson">레슨</a><a href="#cases">우승 사례</a><a href="about-saeromi.html">새롬이 소개</a><a href="#reviews">회원 후기</a><a href="#place">시설·주차</a><a href="#terms">탁구 용어</a><a href="#faq">자주 묻는 질문</a><a href="#map">오시는 길</a>
 </nav></div></header>
+
+<style>
+.strip{background:#15151b;color:#fff;font-size:14.5px}.strip .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding-top:9px;padding-bottom:9px}.strip a{color:#fff;font-weight:700;text-decoration:none;background:var(--ball);padding:3px 12px;border-radius:4px;margin-left:auto}
+.feed{background:var(--soft);padding:32px 0 48px}
+.feed .hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.feed h2{text-transform:none;letter-spacing:-.02em}.feed .hd p{margin:4px 0 0;color:var(--mute)}
+.feed .all{font-weight:700;color:var(--ball);text-decoration:none;white-space:nowrap}
+.top-story{display:block;position:relative;border-radius:10px;overflow:hidden;color:#fff;text-decoration:none;padding:clamp(28px,6vw,64px) clamp(20px,5vw,48px);background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.55)),url(img/hall-main.jpg) center/cover;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
+.top-story h3{font-size:clamp(28px,4.6vw,48px);font-weight:800;letter-spacing:-.02em;max-width:16em;margin:12px 0 10px}
+.top-story p{margin:0 0 20px;max-width:36em;opacity:.92}
+.feed em{font-style:normal;display:inline-block;background:var(--ball);color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:3px;align-self:flex-start}
+.top-story .more{align-self:flex-start;border:1.5px solid #fff;border-radius:4px;padding:8px 18px;font-weight:700;font-size:14.5px}
+.top-story:hover .more{background:#fff;color:#000}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.nc{display:flex;flex-direction:column;background:var(--bg);border-radius:8px;overflow:hidden;text-decoration:none;box-shadow:0 1px 4px rgba(0,0,0,.08);transition:transform .15s}
+.nc:hover{transform:translateY(-3px)}.nc:hover b{color:var(--ball)}
+.th{aspect-ratio:16/8;display:grid;place-items:center;position:relative;overflow:hidden;color:#fff}
+.th span{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;position:relative;z-index:1;padding:0 12px;text-align:center}
+.th::after{content:"";position:absolute;width:30%;aspect-ratio:1;border-radius:50%;right:-6%;bottom:-30%;background:var(--ball);opacity:.9}
+.v0{background:linear-gradient(135deg,#111,#2b2b36)}.v1{background:linear-gradient(135deg,#0d1b2e,#1f3a5f)}.v2{background:linear-gradient(135deg,#1a1a1a,#3a2a24)}.v3{background:linear-gradient(135deg,#101418,#2e3a40)}
+.tx{padding:12px 16px 18px;display:flex;flex-direction:column;gap:6px}
+.tx em{margin-top:-24px;position:relative;z-index:2}
+.tx b{font-size:17.5px;line-height:1.35}.tx span{color:var(--mute);font-size:14.5px;line-height:1.5}
+.feed .btm{text-align:center;margin-top:26px}.feed .btm a{display:inline-block;background:#000;color:#fff;text-decoration:none;font-weight:700;padding:12px 28px;border-radius:6px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.strip a{margin-left:0}.th{aspect-ratio:16/5}.feed .hd{flex-wrap:wrap}}
+</style>
+<div class="strip"><div class="wrap"><span>구리시 수택동 · 연중무휴 24시간</span><span>레슨 매일 오전 9시~오후 10시</span><a href="tel:010-4274-8854">전화 010-4274-8854</a></div></div>
+<section class="feed" id="notes"><div class="wrap">
+<div class="hd"><div><h2>새롬이의 레슨 노트</h2><p>레슨하면서 실제로 고쳐 주는 것들을 글로 적어 둡니다.</p></div><a class="all" href="notes.html">전체 보기 →</a></div>
+<a class="top-story" href="note-why-biomechanics.html"><em>새롬이 이야기</em><h3>새롬이는 왜 운동역학을 공부했을까요?</h3><p>백스윙 때 라켓을 열어야 하나요? 2007년 한 회원의 질문과 지금의 답</p><span class="more">읽어 보기 →</span></a>
+<div class="grid">
+<a class="nc" href="note-health-members.html"><div class="th v0"><span>60대 · 10kg</span></div><div class="tx"><em>회원 이야기</em><b>60대에 탁구, 운동이 될까요? 몸이 달라진 두 회원 이야기</b><span>1~2년 만에 체중 10kg 넘게 줄어든 두 회원, 하체를 쓰면 운동량이 커지는 이유</span></div></a>
+<a class="nc" href="note-backspin-edge.html"><div class="th v1"><span>하회전 끝볼</span></div><div class="tx"><em>기술</em><b>테이블 끝에 떨어지는 하회전 공, 손 박을까 무서워요</b><span>공포감부터 없애기, 가랑이를 옆으로 찢으며 위로 차기</span></div></a>
+<a class="nc" href="note-stuck-level.html"><div class="th v2"><span>9부 → 우승</span></div><div class="tx"><em>회원 이야기</em><b>몇 년째 9부인데 왜 안 늘까요?</b><span>6년 9부 60대 회원이 4개월 만에 우승하기까지, 발을 움직이게 만드는 연습</span></div></a>
+<a class="nc" href="note-rubber-history.html"><div class="th v3"><span>러버</span></div><div class="tx"><em>장비</em><b>러버가 바뀌어도 힘을 만드는 몸의 순서는 같아요</b><span>평면러버는 나중에 나왔다, 롱핌플로도 공격할 수 있을까</span></div></a>
+<a class="nc" href="note-terms-history.html"><div class="th v0"><span>톱스핀 · 푸시</span></div><div class="tx"><em>탁구 용어</em><b>드라이브는 왜 톱스핀이 되고, 커트는 왜 푸시가 됐을까요?</b><span>탁구 용어가 중요한 이유와 바뀌어 온 과정</span></div></a>
+<a class="nc" href="note-backhand-topspin.html"><div class="th v1"><span>백핸드</span></div><div class="tx"><em>기술</em><b>백핸드 톱스핀도 스치는 게 아니라 두껍게 때려요</b><span>손목은 힘을 빼야 많이 돌고, 엄지는 임팩트 순간에만</span></div></a>
+<a class="nc" href="note-topspin-hit.html"><div class="th v2"><span>포핸드 톱스핀</span></div><div class="tx"><em>기술</em><b>포핸드 톱스핀, 문지르는 게 아니라 때리는 거예요</b><span>충돌과 마찰은 한 번의 타격 안에, 힘은 땅에서 시작해 라켓까지</span></div></a>
+<a class="nc" href="note-forehand-backswing.html"><div class="th v3"><span>백스윙</span></div><div class="tx"><em>기술</em><b>백스윙, 팔이 만드는 게 아니에요</b><span>"돌리고 → 앉고 → 누르면서", 팔은 끌려가게 두고 스윙은 끝까지</span></div></a>
+<a class="nc" href="note-racket-test.html"><div class="th v0"><span>라켓 고르기</span></div><div class="tx"><em>장비</em><b>라켓, 사기 전에 먼저 쳐보세요</b><span>직접 쳐 보고, 개수와 느낌을 적어서 고르는 법</span></div></a>
+</div>
+<p class="btm"><a href="notes.html">레슨 노트 전체 보기</a></p>
+</div></section>
 
 <style>
 .hero{background:var(--blue);color:#fff;padding:48px 0 56px;position:relative;overflow:hidden}
@@ -105,7 +149,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12p
 .chain small{display:block;margin-top:12px;opacity:.85}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="hero"><div class="wrap">
+<section class="hero" id="club"><div class="wrap">
 <div>
 <h1>필탁구장</h1>
 <p class="lead">구리시의 24시간 탁구장입니다. 팔 힘이 아니라 몸을 쓰는 순서를 보고, 그 자리에서 바로 고쳐 드립니다.</p>
@@ -204,25 +248,6 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12p
 <p>설명을 외우게 하기보다, 교정한 자리에서 몸으로 차이를 느끼고 스스로 고칠 수 있게 되는 것을 목표로 합니다. 이 원리는 2013년부터 탁구누리 카페와 유튜브에 꾸준히 정리해 왔습니다.</p>
 </div></section>
 
-<style>
-.notes-teaser{padding:40px 0}.notes-teaser a.card{display:block;border:1px solid var(--line);border-top:4px solid var(--ball);border-radius:8px;padding:18px 20px;text-decoration:none;margin-top:16px;max-width:720px}
-.notes-teaser b{display:block;font-size:19px;margin-bottom:4px}.notes-teaser span{color:var(--mute);font-size:15px}
-</style>
-<section class="notes-teaser" id="notes"><div class="wrap">
-<h2>새롬이의 레슨 노트</h2>
-<p>레슨하면서 실제로 고쳐 주는 것들을 글로 적어 둡니다.</p>
-<a class="card" href="note-why-biomechanics.html"><b>새롬이는 왜 운동역학을 공부했을까요?</b><span>백스윙 때 라켓을 열어야 하나요? 2007년 한 회원의 질문과 지금의 답</span></a>
-<a class="card" href="note-health-members.html"><b>60대에 탁구, 운동이 될까요? 몸이 달라진 두 회원 이야기</b><span>1~2년 만에 체중 10kg 넘게 줄어든 두 회원, 하체를 쓰면 운동량이 커지는 이유</span></a>
-<a class="card" href="note-backspin-edge.html"><b>테이블 끝에 떨어지는 하회전 공, 손 박을까 무서워요</b><span>공포감부터 없애기, 가랑이를 옆으로 찢으며 위로 차기</span></a>
-<a class="card" href="note-stuck-level.html"><b>몇 년째 9부인데 왜 안 늘까요?</b><span>6년 9부 60대 회원이 4개월 만에 우승하기까지, 발을 움직이게 만드는 연습</span></a>
-<a class="card" href="note-rubber-history.html"><b>러버가 바뀌어도 힘을 만드는 몸의 순서는 같아요</b><span>평면러버는 나중에 나왔다, 롱핌플로도 공격할 수 있을까</span></a>
-<a class="card" href="note-terms-history.html"><b>드라이브는 왜 톱스핀이 되고, 커트는 왜 푸시가 됐을까요?</b><span>탁구 용어가 중요한 이유와 바뀌어 온 과정</span></a>
-<a class="card" href="note-backhand-topspin.html"><b>백핸드 톱스핀도 스치는 게 아니라 두껍게 때려요</b><span>손목은 힘을 빼야 많이 돌고, 엄지는 임팩트 순간에만</span></a>
-<a class="card" href="note-topspin-hit.html"><b>포핸드 톱스핀, 문지르는 게 아니라 때리는 거예요</b><span>충돌과 마찰은 한 번의 타격 안에, 힘은 땅에서 시작해 라켓까지</span></a>
-<a class="card" href="note-forehand-backswing.html"><b>백스윙, 팔이 만드는 게 아니에요</b><span>"돌리고 → 앉고 → 누르면서", 팔은 끌려가게 두고 스윙은 끝까지</span></a>
-<a class="card" href="note-racket-test.html"><b>라켓, 사기 전에 먼저 쳐보세요</b><span>직접 쳐 보고, 개수와 느낌을 적어서 고르는 법</span></a>
-<p style="margin-top:14px"><a href="notes.html">레슨 노트 전체 보기 →</a></p>
-</div></section>
 
 <style>
 .cases .list{display:grid;gap:28px;margin-top:24px}
